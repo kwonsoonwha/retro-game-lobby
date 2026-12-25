@@ -292,7 +292,7 @@
     if (now === snapshot) { if (games.length) renderRecent(); return; }
     snapshot = now;
     raw = data;
-    state = data.length ? ['', '', ''] : ['empty', 'empty', 'emptyT'];
+    state = data.length ? ['', '', ''] : ['empty', 'empty', document.documentElement.dataset.games ? '' : 'emptyT'];
     render();
   }
 
