@@ -1,0 +1,178 @@
+/* 경기장 포스터: 검정 띠, 게임 색 면, 노랑, 종이색 */
+:root {
+  --ink: #15130f;
+  --paper: #eceee8;
+  --yellow: #ffd21f;
+  --red: #c8201a;
+  --line: 3px solid var(--ink);
+  --pad: clamp(16px, 4vw, 64px);
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+  color: var(--ink);
+  background: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+button, input { font: inherit; color: inherit; border-radius: 0; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 0; box-shadow: 0 0 0 6px #fff; z-index: 2; }
+
+.bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 56px; padding: 0 var(--pad);
+  background: var(--ink); color: #fff;
+}
+.bar h1 { font-size: 1.25rem; font-weight: 800; }
+
+/* 버튼 */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 8px 20px;
+  border: var(--line); background: #fff; color: var(--ink);
+  font-weight: 700; text-decoration: none; cursor: pointer; position: relative;
+}
+.btn.go { background: var(--yellow); }
+.btn:hover { background: var(--ink); color: #fff; }
+.btn:active { transform: translateY(2px); }
+.star { width: 48px; padding: 0; flex: none; }
+.star svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; }
+.star[aria-pressed="true"] svg { fill: currentColor; }
+.wait { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 20px; border: 3px dashed currentColor; font-weight: 700; }
+
+/* 대표 게임 */
+.hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: max(360px, 52vh); min-height: max(360px, 52svh);
+  background: var(--c); color: var(--on);
+  display: grid;
+}
+.hero-text {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+  padding: clamp(20px, 3.2vw, 44px) var(--pad); min-width: 0;
+}
+.hero-sub { font-size: clamp(1.25rem, 2.4vw, 2.125rem); font-weight: 700; line-height: 1.25; }
+.hero-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; }
+.hero-title {
+  /* --len: 제목의 대략적인 글자 폭. 어떤 제목이든 한 줄에 크게 들어가게 한다 */
+  font-size: clamp(2.5rem, calc(82vw / var(--len)), max(120px, 24vh));
+  font-weight: 800; line-height: 1.12; letter-spacing: -.045em;
+  -webkit-text-stroke: .022em currentColor;
+  margin-left: -.06em;
+}
+.hero-title.tall { line-height: 1; transform: scaleY(1.22); transform-origin: 0 100%; margin-top: .2em; white-space: nowrap; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero .acts .btn { min-height: 56px; }
+/* 표지 그림이 없을 때: 천장 조명 두 줄기 */
+.beams { position: absolute; inset: 0; z-index: -1; }
+.beams::before, .beams::after { content: ""; position: absolute; inset: 0; background: var(--beam); }
+.beams::before { clip-path: polygon(58% 0, 63% 0, 78% 100%, 38% 100%); }
+.beams::after { clip-path: polygon(84% 0, 89% 0, 124% 100%, 84% 100%); }
+.hero-img { display: block; width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.hero-pic { position: relative; min-height: 30vh; }
+.hero.pic .beams { display: none; }
+@media (min-width: 800px) {
+  .hero.pic { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .hero.pic .hero-title { font-size: clamp(2.5rem, calc(33vw / var(--len)), max(120px, 24vh)); }
+  .hero.pic .hero-foot { flex-direction: column; align-items: flex-start; justify-content: flex-end; }
+}
+@media (max-width: 799px) { .hero-pic { order: -1; } }
+
+/* 최근에 한 게임 */
+.recent { background: var(--yellow); padding: 20px var(--pad); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.recent h2 { font-size: 1.125rem; font-weight: 800; }
+.recent ul { display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; }
+.recent .btn { gap: 12px; }
+.recent .btn span { font-weight: 400; font-size: .9375rem; }
+
+/* 전체 게임 */
+.all { background: var(--paper); padding: clamp(28px, 4vw, 56px) var(--pad); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.all h2, .add h2 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); font-weight: 800; line-height: 1.2; letter-spacing: -.03em; }
+.search { display: flex; align-items: center; flex: 0 1 380px; min-width: 0; border: var(--line); background: #fff; }
+.search span { padding: 0 14px; font-weight: 700; flex: none; }
+.search input { flex: 1; min-width: 0; width: 100%; height: 46px; border: 0; padding: 0 12px 0 0; background: none; font-size: 1rem; }
+.search input::placeholder { color: #5d5a52; opacity: 1; }
+.search input:focus { outline: 0; box-shadow: none; }
+.search:focus-within { outline: 3px solid var(--ink); box-shadow: 0 0 0 6px var(--yellow); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.filters .btn { min-height: 44px; padding: 6px 16px; background: transparent; }
+.filters .btn:hover, .filters .btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+.list { margin-top: 20px; border-top: var(--line); }
+.game {
+  display: grid; grid-template-columns: clamp(180px, 20vw, 300px) minmax(0, 1fr) auto;
+  gap: 16px clamp(20px, 3vw, 48px); align-items: center;
+  padding: 24px 0; border-bottom: var(--line);
+}
+.thumb {
+  position: relative; overflow: hidden; aspect-ratio: 16 / 10; container-type: inline-size;
+  display: grid; align-items: end; padding: 7%;
+  background: var(--c); color: var(--on);
+}
+.thumb b {
+  font-size: 22px; font-size: clamp(14px, calc(80cqw / var(--len)), 44cqw);
+  line-height: 1.05; font-weight: 800; letter-spacing: -.045em;
+}
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.game h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1.2; font-weight: 800; letter-spacing: -.03em; }
+.game .sub { font-weight: 700; }
+.game .desc { margin-top: 8px; max-width: 38em; }
+.facts { display: flex; flex-wrap: wrap; gap: 2px 24px; margin: 10px 0 0; }
+.facts div { display: flex; gap: 8px; }
+.facts dt { font-weight: 700; }
+.facts dd { margin: 0; }
+.game .acts { justify-content: flex-end; max-width: 300px; }
+.none:not(:empty) { padding: 32px 0; font-size: 1.25rem; font-weight: 700; }
+
+.add { background: var(--ink); color: #fff; padding: clamp(28px, 4vw, 56px) var(--pad) clamp(40px, 6vw, 80px); display: grid; gap: 12px; }
+.add p { max-width: 42em; }
+.skipped { border: 3px solid var(--yellow); padding: 12px 16px; }
+
+/* 불러오는 중 · 빈 로비 · 서버 응답 없음 */
+.notice {
+  min-height: 64vh; background: var(--red); color: #fff; padding: 40px var(--pad);
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 20px;
+}
+.notice h2 { font-size: clamp(2.5rem, 8vw, 7rem); line-height: 1.1; font-weight: 800; letter-spacing: -.045em; max-width: 11em; }
+.notice p { font-size: 1.125rem; max-width: 36em; }
+.notice p:empty { display: none; }
+.notice.empty { background: var(--yellow); color: var(--ink); }
+.notice.empty .btn { background: #fff; }
+.notice.empty .btn:hover { background: var(--ink); }
+
+/* 게임 실행 화면 */
+.player { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; background: #000; }
+.player-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none;
+  padding: 6px max(8px, env(safe-area-inset-right)) 6px max(8px, env(safe-area-inset-left));
+  background: var(--ink); color: #fff;
+}
+.player-bar .btn { min-height: 44px; padding: 4px 14px; flex: none; }
+.player-bar p { font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.player-frame { flex: 1; min-height: 0; }
+.player-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.player:fullscreen .player-bar { display: none; }
+body.playing { overflow: hidden; }
+
+@media (max-width: 799px) {
+  .hero-title { font-size: clamp(2.5rem, calc(84vw / var(--len)), 9rem); }
+  .game { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+  .game .acts { grid-column: 1 / -1; justify-content: flex-start; max-width: none; }
+  .game .desc { font-size: .9375rem; }
+  .search { flex: 1 1 100%; }
+}
+@media (max-width: 480px) {
+  .hero .acts { width: 100%; }
+  .hero .acts .btn:not(.star), .game .acts .btn:not(.star) { flex: 1 1 auto; padding-inline: 10px; }
+  .player-bar p { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: background-color .12s, color .12s; }
+  .beams::before { animation: beam-a 1s cubic-bezier(.2, .8, .2, 1); }
+  .beams::after { animation: beam-b 1.2s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes beam-a { from { clip-path: polygon(58% 0, 63% 0, 63% 100%, 58% 100%); } }
+  @keyframes beam-b { from { clip-path: polygon(84% 0, 89% 0, 89% 100%, 84% 100%); } }
+}
