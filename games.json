@@ -1,1 +1,19 @@
-[]
+[{
+  "title": "끝없는항해시대 (시험판)",
+  "subtitle": "끝나지 않은 해도를 따라서",
+  "genre": ["항해", "교역", "해전"],
+  "players": "1-2명 (한 컴퓨터 / 온라인 해전)",
+  "controls": ["마우스", "키보드", "터치"],
+  "description": "만들고 있는 시험판입니다. 세계 48개 항구를 오가며 교역하고, 바람을 읽어 항해하고, 배와 항해사를 모으세요. 내용이 자주 바뀌고 저장이 지워질 수 있습니다.",
+  "color": "#1D4A5E",
+  "cover": "cover.jpg",
+  "hero": "cover.jpg",
+  "added": "2026-12-25",
+  "i18n": {
+    "en": {"title": "Endless Age of Sail (Test)", "subtitle": "Follow the unfinished chart", "genre": ["Sailing", "Trade", "Naval battle"], "players": "1-2 (same PC or online battles)", "controls": ["Mouse", "Keyboard", "Touch"], "description": "A test build in progress. Trade between 48 ports of the world, read the wind, and gather ships and mates. Things change often and saves may be lost."},
+    "ja": {"title": "果てなき航海時代 (テスト版)", "subtitle": "終わらない海図を追って", "genre": ["航海", "交易", "海戦"], "players": "1-2人 (同じPC・オンライン海戦)", "controls": ["マウス", "キーボード", "タッチ"], "description": "制作中のテスト版です。世界48の港で交易し、風を読んで航海し、船と航海士を集めましょう。内容は頻繁に変わり、セーブが消えることがあります。"},
+    "zh": {"title": "无尽航海时代 (测试版)", "subtitle": "追寻未完的海图", "genre": ["航海", "贸易", "海战"], "players": "1-2人 (同屏或联机海战)", "controls": ["鼠标", "键盘", "触屏"], "description": "制作中的测试版。往来世界48个港口做贸易，看风航行，招募船只与航海士。内容会经常变动，存档可能丢失。"},
+    "es": {"title": "La Era de la Vela Infinita (Prueba)", "subtitle": "Tras la carta inacabada", "genre": ["Navegación", "Comercio", "Batalla naval"], "players": "1-2 (mismo PC o en línea)", "controls": ["Ratón", "Teclado", "Táctil"], "description": "Versión de prueba en desarrollo. Comercia entre 48 puertos del mundo, lee el viento y reúne barcos y oficiales. Cambia a menudo y las partidas pueden perderse."}
+  },
+  "id": "far-seas", "url": "games/far-seas/index.html", "ready": true
+}]
