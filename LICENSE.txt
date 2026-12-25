@@ -1,0 +1,10 @@
+Copyright (c) 2026 retro-game-lobby. All rights reserved.
+저작권 (c) 2026 retro-game-lobby. 모든 권리 보유.
+
+이 저장소는 오픈소스가 아닙니다. 게임을 웹에서 플레이하는 것은 자유이지만,
+코드, 그림, 소리, 글을 허락 없이 복사, 수정, 재배포하거나 상업적으로 쓸 수 없습니다.
+
+This is not open source. You may play the games on the website.
+No permission is granted to copy, modify, redistribute or commercially use
+the code, art, sound or text without prior written consent, except as
+required by the GitHub Terms of Service.
