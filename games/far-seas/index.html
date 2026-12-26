@@ -92,7 +92,7 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<script>(function(){var V='261226221605',N={'index.wasm':2,'index.pck':23},f=window.fetch;function join(base,n,o){var ps=[];for(var i=0;i<n;i++)ps.push(f(base+'.'+i+'.bin?v='+V,o));ps.forEach(function(p){p.catch(function(){})});return Promise.all(ps).then(function(rs){for(var i=0;i<rs.length;i++)if(!rs[i].ok)return rs[i];var k=0,rd=rs[0].body.getReader();return new Response(new ReadableStream({pull:function(c){return rd.read().then(function step(r){if(!r.done){c.enqueue(r.value);return}k++;if(k>=rs.length){c.close();return}rd=rs[k].body.getReader();return rd.read().then(step)})}}),{status:200})})}window.fetch=function(u,o){var s=(typeof u==='string'?u:u.url).split('?')[0],n=s.split('/').pop();if(!N[n])return f(u,o);return join(s,N[n],o).then(function(r){if(!r.ok||n!=='index.wasm')return r;return new Response(r.body.pipeThrough(new DecompressionStream('gzip')),{status:200,headers:{'content-type':'application/wasm'}})})}})();</script>
+<script>(function(){var V='261226224218',N={'index.wasm':2,'index.pck':23},f=window.fetch;function join(base,n,o){var ps=[];for(var i=0;i<n;i++)ps.push(f(base+'.'+i+'.bin?v='+V,o));ps.forEach(function(p){p.catch(function(){})});return Promise.all(ps).then(function(rs){for(var i=0;i<rs.length;i++)if(!rs[i].ok)return rs[i];var k=0,rd=rs[0].body.getReader();return new Response(new ReadableStream({pull:function(c){return rd.read().then(function step(r){if(!r.done){c.enqueue(r.value);return}k++;if(k>=rs.length){c.close();return}rd=rs[k].body.getReader();return rd.read().then(step)})}}),{status:200})})}window.fetch=function(u,o){var s=(typeof u==='string'?u:u.url).split('?')[0],n=s.split('/').pop();if(!N[n])return f(u,o);return join(s,N[n],o).then(function(r){if(!r.ok||n!=='index.wasm')return r;return new Response(r.body.pipeThrough(new DecompressionStream('gzip')),{status:200,headers:{'content-type':'application/wasm'}})})}})();</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -111,7 +111,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":139278892,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":139289812,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
